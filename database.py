@@ -32,6 +32,24 @@ def get_value(key):
     return data[index][1]
 
 
+# Delete a key
+def delete_key(key):
+    index = find_key(key)
+
+    if index == -1:
+        return 0
+
+    data.pop(index)
+    return 1
+
+
+# Check if a key exists
+def exists_key(key):
+    if find_key(key) == -1:
+        return 0
+    return 1
+
+
 # Load saved data when the program starts
 def load_data():
     with open(FILE_NAME, "a+") as file:
@@ -39,7 +57,11 @@ def load_data():
 
         for line in file:
             key, value = json.loads(line)
-            set_value(key, value)
+
+            if value is None:
+                delete_key(key)
+            else:
+                set_value(key, value)
 
 
 # Save new data to the file
@@ -71,7 +93,18 @@ def main():
 
         elif command == "GET" and len(parts) == 2:
             value = get_value(parts[1])
-            print(value if value is not None else "NULL")
+            print(value if value is not None else "")
+
+        elif command == "DEL" and len(parts) == 2:
+            key = parts[1]
+            if exists_key(key):
+                save_data(key, None)
+                print(delete_key(key))
+            else:
+                print(0)
+
+        elif command == "EXISTS" and len(parts) == 2:
+            print(exists_key(parts[1]))
 
         elif command == "EXIT":
             break

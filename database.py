@@ -106,6 +106,21 @@ def main():
         elif command == "EXISTS" and len(parts) == 2:
             print(exists_key(parts[1]))
 
+        # Store multiple key-value pairs
+        elif command == "MSET" and len(parts) >= 3 and len(parts) % 2 == 1:
+            for i in range(1, len(parts), 2):
+                key = parts[i]
+                value = parts[i + 1]
+                save_data(key, value)
+                set_value(key, value)
+            print("OK")
+
+        # Get multiple values
+        elif command == "MGET" and len(parts) >= 2:
+            for key in parts[1:]:
+                value = get_value(key)
+                print(value if value is not None else "")
+
         elif command == "EXIT":
             break
 

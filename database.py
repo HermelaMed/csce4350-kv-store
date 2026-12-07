@@ -517,7 +517,7 @@ def main():
             keys = sorted([item[0] for item in data])
 
             for key in keys:
-                if start <= key <= end and exists_key(key):
+                if (start == '""' or start <= key) and (end == '""' or key <= end) and exists_key(key):
                     print(key)
 
             print("END")

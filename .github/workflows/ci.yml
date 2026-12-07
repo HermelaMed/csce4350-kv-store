@@ -1,0 +1,25 @@
+name: Python CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install linting tool
+        run: pip install flake8
+
+      - name: Run linting
+        run: flake8 database.py test_database.py --max-line-length=120
+
+      - name: Run tests
+        run: python -m unittest test_database.py

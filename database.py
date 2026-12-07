@@ -1,0 +1,84 @@
+import json
+
+FILE_NAME = "data.db"
+data = []
+
+
+# Find a key in the database
+def find_key(key):
+    for i in range(len(data)):
+        if data[i][0] == key:
+            return i
+    return -1
+
+
+# Store or update a value
+def set_value(key, value):
+    index = find_key(key)
+
+    if index == -1:
+        data.append([key, value])
+    else:
+        data[index][1] = value
+
+
+# Get a stored value
+def get_value(key):
+    index = find_key(key)
+
+    if index == -1:
+        return None
+
+    return data[index][1]
+
+
+# Load saved data when the program starts
+def load_data():
+    with open(FILE_NAME, "a+") as file:
+        file.seek(0)
+
+        for line in file:
+            key, value = json.loads(line)
+            set_value(key, value)
+
+
+# Save new data to the file
+def save_data(key, value):
+    with open(FILE_NAME, "a") as file:
+        file.write(json.dumps([key, value]) + "\n")
+
+
+def main():
+    load_data()
+
+    while True:
+        try:
+            parts = input().strip().split()
+        except EOFError:
+            break
+
+        if not parts:
+            continue
+
+        command = parts[0].upper()
+
+        if command == "SET" and len(parts) >= 3:
+            key = parts[1]
+            value = " ".join(parts[2:])
+            save_data(key, value)
+            set_value(key, value)
+            print("OK")
+
+        elif command == "GET" and len(parts) == 2:
+            value = get_value(parts[1])
+            print(value if value is not None else "NULL")
+
+        elif command == "EXIT":
+            break
+
+        else:
+            print("ERROR")
+
+
+if __name__ == "__main__":
+    main()
